@@ -479,6 +479,51 @@ td.neg{color:var(--rose)}
   .kpi .val{font-size:1.32rem}
 }
 @media(min-width:861px){ #burger,.scrim{display:none} }
+
+/* ---- برنامه زمانی پروژه ---- */
+.tlk{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:560px){ .tllab{width:112px} .tlover{right:112px} .tlin{min-width:640px} .tlc .v{font-size:1.2rem} }
+.tlc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 17px;box-shadow:var(--sh)}
+.tlc .l{font-size:.78rem;color:var(--ink2);font-weight:500}
+.tlc .v{font-size:1.4rem;font-weight:800;margin:6px 0 2px;letter-spacing:-.03em}
+.tlc .s{font-size:.74rem;color:var(--muted);line-height:1.6}
+.tlc.bad .v{color:var(--rose)} .tlc.warn .v{color:var(--amber)} .tlc.good .v{color:var(--deep)}
+.tlbar{height:8px;border-radius:99px;background:var(--grey-s);position:relative;overflow:hidden;margin-top:8px}
+.tlbar i{position:absolute;top:0;bottom:0;right:0;background:var(--deep);border-radius:99px}
+.tlbar b{position:absolute;top:0;bottom:0;width:2px;background:var(--amber)}
+.tag.info{background:var(--blue-s);color:var(--blue)} .tag.gr{background:var(--grey-s);color:var(--muted)}
+.tlscroll{overflow-x:auto} .tlin{min-width:760px}
+.tlrow{display:flex;align-items:center;border-top:1px solid var(--line);min-height:34px}
+.tlhd{border-top:0;min-height:28px}
+.tllab{width:170px;flex:none;padding:6px 0 6px 10px;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tltrack{position:relative;flex:1;height:34px}
+.tlhd .tltrack{height:28px}
+.tltk{position:absolute;top:6px;font-size:.68rem;color:var(--muted);white-space:nowrap;padding-right:5px}
+.tlgrp{background:var(--grey-s);font-size:.72rem;font-weight:700;color:var(--ink2);padding:5px 10px;border-top:1px solid var(--line)}
+.tlbody{position:relative}
+.tlover{position:absolute;top:0;bottom:0;left:0;right:170px;pointer-events:none}
+.tlln{position:absolute;top:0;bottom:0;width:0;border-right:1px dashed var(--line)}
+.tltoday{position:absolute;top:0;bottom:0;width:2px;background:var(--rose);opacity:.75}
+.tlgoal{position:absolute;top:0;bottom:0;width:2px;background:var(--deep);opacity:.85}
+.tlbx{position:absolute;top:8px;height:18px;border-radius:7px;background:var(--grey-s);border:1px solid var(--line);overflow:hidden}
+.tlbx i{position:absolute;top:0;bottom:0;right:0}
+.tlbx.st-done i{background:var(--mint)} .tlbx.st-doing i{background:var(--blue)}
+.tlbx.st-late i,.tlbx.st-late_start i{background:var(--rose)} .tlbx.st-blocked i,.tlbx.st-due_soon i{background:var(--amber)}
+.tlbx.st-done{border-color:var(--mint2)} .tlbx.st-doing{border-color:var(--blue)}
+.tlbx.st-late,.tlbx.st-late_start{border-color:var(--rose)} .tlbx.st-blocked,.tlbx.st-due_soon{border-color:var(--amber)}
+.tldia{position:absolute;top:10px;width:14px;height:14px;margin-right:-7px;transform:rotate(45deg);background:var(--muted)}
+.tldia.st-done{background:var(--mint)} .tldia.st-late,.tldia.st-late_start{background:var(--rose)}
+.tldia.st-blocked,.tldia.st-due_soon{background:var(--amber)} .tldia.st-doing{background:var(--blue)}
+.tlchips{display:flex;gap:6px;flex-wrap:wrap}
+.tlchip{font-size:.73rem;padding:5px 12px;border-radius:999px;background:var(--grey-s);color:var(--ink2);font-weight:600}
+.tlchip.on{background:var(--deep);color:#fff}
+.tlic{width:30px;height:30px;border-radius:9px;background:var(--grey-s);color:var(--ink2);margin-right:4px;font-size:.85rem}
+.tlic:hover{background:var(--mint-s2)}
+.tlf .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}
+.tlf select,.tlf textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:var(--canvas);color:var(--ink);font-size:.92rem;font-family:inherit}
+.tlbtn{padding:11px 22px;border-radius:12px;background:var(--deep);color:#fff;font-weight:700;font-size:.85rem}
+.tlbtn.g2{background:var(--grey-s);color:var(--ink2)} .tlbtn:disabled{opacity:.5}
 </style>
 </head>
 <body>
@@ -619,7 +664,7 @@ async function ensureDb(){
 }
 var $ = function(id){ return document.getElementById(id); };
 
-var BUILD = "۶۷";
+var BUILD = "۶۸";
 var S = { role:"viewer", pages:[], widgets:[], core:{}, cash:null, health:{}, pre:{},
           insights:[], periods:[], page:"home", ready:false, booting:false, bootSrc:"", nowJalali:"", me:null, meName:"", fresh:{}, internals:false };
 
@@ -863,7 +908,7 @@ async function boot(ses){
   } else { $("promoVal").textContent="—"; $("promoSub").textContent="برای نقش شما قابل نمایش نیست"; }
 
   var icons={home:"⌂",cash:"◎",commitments:"◆",spend:"▤",funding:"↗",
-             health:"✚",rows:"≡",statements:"▦",kb:"◈",agent:"✦"};
+             health:"✚",rows:"≡",statements:"▦",kb:"◈",agent:"✦",timeline:"◷"};
   /* تاریخ امروز به شمسی — برای تشخیص مطالب نیازمند بازبینی */
   try{
     S.nowJalali = new Date().toLocaleDateString("fa-IR-u-nu-latn",
@@ -986,6 +1031,7 @@ async function go(key){
   else if(key==="kb")         h = await kbIndex();
   else if(key.indexOf("kb-")===0) h = await kbTopic(key);
   else if(key==="agent")      h = await agentPage();
+  else if(key==="timeline")   h = await timelinePage();
   else if(key==="statements") h = await statementsPage();
   else if(key==="cashflow")   h = await cashflowPage();
   else if(key==="income")     h = await incomePage();
@@ -997,6 +1043,7 @@ async function go(key){
   bindGo($("body"));
   bindDrill($("body"));
   if(key==="agent") bindAgent();
+  if(key==="timeline") bindTimeline();
   var si=$("srch"); if(si) si.addEventListener("input",filterRows);
   var kq=$("kbq");
   if(kq) kq.addEventListener("input",function(){
@@ -1438,6 +1485,276 @@ async function spendCard(){
        '<span class="vl">'+bn(x.total_rial)+'</span></div>';
   });
   return h+'</div>';
+}
+
+/* ---------- برنامه زمانی پروژه ----------
+   کارها و نقاط عطف با مهلت شمسی؛ نمودار گانت، مقایسهٔ پیشرفت واقعی با برنامه،
+   و هشدار وقتی آخرین کار باز از مهلت هدف عبور می‌کند.
+   ثبت و ویرایش فقط برای مدیر (RLS روی project_tasks هم همین را اجرا می‌کند). */
+var TL = { rows:[], kpi:{}, can:false, edit:null, filter:"all" };
+var TL_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+var TL_STATE = {
+  done:["انجام شد","up"], doing:["در جریان","info"], todo:["برنامه‌ریزی‌شده","gr"],
+  late:["عقب‌افتاده","down"], late_start:["شروع‌نشده","down"],
+  due_soon:["مهلت نزدیک","warn"], blocked:["مسدود","warn"] };
+var TL_KIND = { task:"کار", milestone:"نقطهٔ عطف", goal:"هدف نهایی" };
+
+/* تبدیل شمسی ↔ میلادی (الگوریتم jalaali-js) */
+function _dv(a,b){ return ~~(a/b); }                 /* برش به سمت صفر، مثل jalaali-js */
+function _md(a,b){ return a-~~(a/b)*b; }
+function _jalCal(jy){
+  var br=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+  var gy=jy+621, leapJ=-14, jp=br[0], jm, jump=0, leap, leapG, march, n, i;
+  for(i=1;i<br.length;i++){ jm=br[i]; jump=jm-jp; if(jy<jm) break;
+    leapJ=leapJ+_dv(jump,33)*8+_dv(_md(jump,33),4); jp=jm; }
+  n=jy-jp; leapJ=leapJ+_dv(n,33)*8+_dv(_md(n,33)+3,4);
+  if(_md(jump,33)===4 && jump-n===4) leapJ+=1;
+  leapG=_dv(gy,4)-_dv((_dv(gy,100)+1)*3,4)-150; march=20+leapJ-leapG;
+  if(jump-n<6) n=n-jump+_dv(jump+4,33)*33;
+  leap=_md(_md(n+1,33)-1,4); if(leap===-1) leap=4;
+  return {leap:leap, gy:gy, march:march};
+}
+function _g2d(gy,gm,gd){
+  var d=_dv((gy+_dv(gm-8,6)+100100)*1461,4)+_dv(153*_md(gm+9,12)+2,5)+gd-34840408;
+  return d-_dv(_dv(gy+100100+_dv(gm-8,6),100)*3,4)+752; }
+function _d2g(jdn){
+  var j=4*jdn+139361631; j=j+_dv(_dv(4*jdn+183187720,146097)*3,4)*4-3908;
+  var i=_dv(_md(j,1461),4)*5+308, gd=_dv(_md(i,153),5)+1, gm=_md(_dv(i,153),12)+1,
+      gy=_dv(j,1461)-100100+_dv(8-gm,6);
+  return {gy:gy,gm:gm,gd:gd}; }
+function _j2d(jy,jm,jd){ var r=_jalCal(jy);
+  return _g2d(r.gy,3,r.march)+(jm-1)*31-_dv(jm,7)*(jm-7)+jd-1; }
+function _d2j(jdn){
+  var g=_d2g(jdn), jy=g.gy-621, r=_jalCal(jy), f=_g2d(g.gy,3,r.march), k=jdn-f, jm, jd;
+  if(k>=0){ if(k<=185){ return {jy:jy,jm:1+_dv(k,31),jd:_md(k,31)+1}; } k-=186; }
+  else { jy-=1; k+=179; if(r.leap===1) k+=1; }
+  jm=7+_dv(k,30); jd=_md(k,30)+1; return {jy:jy,jm:jm,jd:jd}; }
+function _p2(n){ return (n<10?"0":"")+n; }
+
+/* «۱۴۰۵/۱۰/۱۵» (با هر نوع رقم و جداکننده) → {j:"1405/10/15", iso:"2026-01-05"} یا null */
+function tlParseJalali(s){
+  s=String(s||"").replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-0x06F0;})
+                 .replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x0660;}).trim();
+  var m=s.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/); if(!m) return null;
+  var jy=+m[1], jm=+m[2], jd=+m[3];
+  if(jy<1300||jy>1500||jm<1||jm>12||jd<1||jd>31) return null;
+  var jdn=_j2d(jy,jm,jd), back=_d2j(jdn);
+  if(back.jy!==jy||back.jm!==jm||back.jd!==jd) return null;       /* مثلاً ۳۱ شهریور اشتباه */
+  var g=_d2g(jdn);
+  return { j:jy+"/"+_p2(jm)+"/"+_p2(jd), iso:g.gy+"-"+_p2(g.gm)+"-"+_p2(g.gd) };
+}
+function tlIsoDn(iso){ var p=String(iso).split("-"); return _g2d(+p[0],+p[1],+p[2]); }
+function tlTodayIso(){
+  var d=new Date(), t=new Date(d.toLocaleString("en-US",{timeZone:"Asia/Tehran"}));
+  return t.getFullYear()+"-"+_p2(t.getMonth()+1)+"-"+_p2(t.getDate()); }
+
+async function timelinePage(){
+  var a=await Promise.all([
+    db.from("v_project_timeline").select("*").order("due_date",{ascending:true}).order("id",{ascending:true}),
+    db.from("v_project_timeline_kpi").select("*").limit(1) ]);
+  if(a[0].error) return '<div class="card"><p class="hint" style="margin:0">خواندن برنامه زمانی ناموفق بود — '+esc(a[0].error.message)+'</p></div>';
+  TL.rows=a[0].data||[]; TL.kpi=(a[1].data||[])[0]||{}; TL.can=(S.role==="admin"); TL.edit=null;
+  return '<div id="tlroot">'+tlKpis()+tlGantt()+tlList()+(TL.can?tlForm():
+    '<p class="hint" style="margin-top:12px">حساب شما فقط اجازهٔ مشاهدهٔ برنامه را دارد.</p>')+'</div>';
+}
+
+function tlKpis(){
+  var k=TL.kpi||{}, h='<div class="tlk">';
+  if(k.goal_title){
+    var dl=Number(k.goal_days_left);
+    h+='<div class="tlc '+(dl<0?"bad":(dl<=14?"warn":"good"))+'"><div class="l">هدف نهایی</div>'+
+       '<div class="v">'+(dl>=0?fa(dl)+' روز مانده':fa(-dl)+' روز از مهلت گذشته')+'</div>'+
+       '<div class="s">'+esc(k.goal_title)+' — '+faD(esc(k.goal_due_jalali))+'</div></div>';
+  } else {
+    h+='<div class="tlc"><div class="l">هدف نهایی</div><div class="v">تعریف نشده</div>'+
+       '<div class="s">'+(TL.can?'در فرم پایین، نوع را «هدف نهایی» بگذارید و مهلتش را بنویسید.':'هنوز هدفی ثبت نشده است.')+'</div></div>';
+  }
+  var act=Number(k.actual_progress||0), pl=Number(k.planned_progress||0), df=act-pl;
+  h+='<div class="tlc '+(df<-10?"bad":(df<0?"warn":"good"))+'"><div class="l">پیشرفت واقعی در برابر برنامه</div>'+
+     '<div class="v">'+pct(act)+' <span style="font-size:.8rem;font-weight:500;color:var(--muted)">از '+pct(pl)+' برنامه</span></div>'+
+     '<div class="tlbar"><i style="width:'+act+'%"></i><b style="right:'+Math.min(98,pl)+'%"></b></div>'+
+     '<div class="s" style="margin-top:6px">'+(Number(k.total)?(df>=0?'مطابق برنامه یا جلوتر':fa(-df)+'٪ عقب‌تر از برنامه'):'کاری ثبت نشده')+'</div></div>';
+  var late=Number(k.late_count||0);
+  h+='<div class="tlc '+(late?"bad":"good")+'"><div class="l">کارهای عقب‌افتاده</div><div class="v">'+fa(late)+'</div>'+
+     '<div class="s">از '+fa(k.total||0)+' مورد · '+fa(k.done_count||0)+' انجام‌شده</div></div>';
+  var attn=Number(k.blocked_count||0)+Number(k.due_soon_count||0);
+  h+='<div class="tlc '+(attn?"warn":"good")+'"><div class="l">نیازمند توجه</div>'+
+     '<div class="v">'+fa(attn)+'</div>'+
+     '<div class="s">'+fa(k.blocked_count||0)+' مسدود · '+fa(k.due_soon_count||0)+' مورد با مهلتِ کمتر از ۷ روز</div></div>';
+  h+='</div>';
+  if(k.beyond_goal){
+    h+='<div class="card" style="border-color:var(--amber);margin-bottom:14px"><p style="margin:0;font-size:.85rem">'+
+       '⚠ آخرین کار باز در '+faD(esc(k.last_open_due_jalali))+' تمام می‌شود، یعنی بعد از مهلت هدف ('+faD(esc(k.goal_due_jalali))+
+       '). یا مهلت هدف را عوض کنید یا کارها را فشرده‌تر برنامه بریزید.</p></div>';
+  }
+  return h;
+}
+
+function tlGantt(){
+  var rows=TL.rows.filter(function(r){ return r.kind!=="goal"; });
+  var goal=TL.rows.filter(function(r){ return r.kind==="goal"; })[0];
+  if(!rows.length && !goal) return '<div class="card"><div class="chead"><div><h3>نمودار زمانی</h3>'+
+    '<p class="hint">'+(TL.can?'با فرم پایین صفحه اولین کار را ثبت کنید.':'هنوز کاری ثبت نشده است.')+'</p></div></div></div>';
+  var today=tlTodayIso(), all=[today];
+  TL.rows.forEach(function(r){ if(r.start_date) all.push(r.start_date); all.push(r.due_date); });
+  all.sort(); var d0=tlIsoDn(all[0])-2, d1=tlIsoDn(all[all.length-1])+2, tot=Math.max(d1-d0,1);
+  function pos(iso){ return (tlIsoDn(iso)-d0)/tot*100; }
+
+  var ticks="", lines="";
+  for(var k=0;k<=tot;k++){
+    var j=_d2j(d0+k);
+    if(j.jd===1){ var p=(k/tot*100).toFixed(2);
+      ticks+='<span class="tltk" style="right:'+p+'%">'+TL_MONTHS[j.jm-1]+' '+faD(j.jy)+'</span>';
+      lines+='<span class="tlln" style="right:'+p+'%"></span>'; }
+  }
+  lines+='<span class="tltoday" style="right:'+pos(today).toFixed(2)+'%"></span>';
+  if(goal) lines+='<span class="tlgoal" style="right:'+pos(goal.due_date).toFixed(2)+'%"></span>';
+
+  var byArea={}, order=[];
+  rows.forEach(function(r){ var a=r.area||"بدون ناحیه"; if(!byArea[a]){ byArea[a]=[]; order.push(a); } byArea[a].push(r); });
+  var body="";
+  order.forEach(function(a){
+    body+='<div class="tlgrp">'+esc(a)+'</div>';
+    byArea[a].forEach(function(r){
+      var st=r.state, track="";
+      if(r.kind==="milestone"){
+        track='<span class="tldia st-'+st+'" style="right:'+pos(r.due_date).toFixed(2)+'%" title="'+esc(r.title)+'"></span>';
+      } else {
+        var s=r.start_date||r.due_date, rp=pos(s), w=Math.max(0.9,(tlIsoDn(r.due_date)-tlIsoDn(s)+1)/tot*100);
+        track='<span class="tlbx st-'+st+'" style="right:'+rp.toFixed(2)+'%;width:'+w.toFixed(2)+'%" title="'+
+              esc(r.title)+' — '+fa(r.progress)+'٪"><i style="width:'+Number(r.progress)+'%"></i></span>';
+      }
+      body+='<div class="tlrow"><div class="tllab" title="'+esc(r.title)+'">'+(r.kind==="milestone"?'◆ ':'')+esc(r.title)+'</div>'+
+            '<div class="tltrack">'+track+'</div></div>';
+    });
+  });
+  return '<div class="card"><div class="chead"><div><h3>نمودار زمانی</h3>'+
+    '<p class="hint">خط قرمز امروز است'+(goal?' و خط سبز تیره مهلت هدف':'')+'. رنگ هر نوار وضعیت آن را نشان می‌دهد.</p></div></div>'+
+    '<div class="tlscroll"><div class="tlin"><div class="tlrow tlhd"><div class="tllab"></div><div class="tltrack">'+ticks+'</div></div>'+
+    '<div class="tlbody">'+body+'<div class="tlover">'+lines+'</div></div></div></div></div>';
+}
+
+function tlList(){
+  var F=TL.filter, rows=TL.rows.filter(function(r){
+    return F==="all" || (F==="late"&&(r.state==="late"||r.state==="late_start")) ||
+           (F==="doing"&&(r.status==="doing"||r.status==="blocked")) || (F==="done"&&r.status==="done"); });
+  var chips=[["all","همه"],["late","عقب‌افتاده"],["doing","در جریان"],["done","انجام‌شده"]].map(function(c){
+    return '<button class="tlchip'+(F===c[0]?" on":"")+'" data-tl="filter" data-v="'+c[0]+'">'+c[1]+'</button>'; }).join("");
+  var h='<div class="card"><div class="chead"><div><h3>فهرست کارها</h3><p class="hint">به ترتیب مهلت</p></div>'+
+        '<div class="tlchips">'+chips+'</div></div>';
+  if(!rows.length) return h+'<p class="hint" style="margin:0">موردی نیست.</p></div>';
+  h+='<div style="overflow-x:auto"><table><thead><tr><th>عنوان</th><th>ناحیه</th><th>مسئول</th><th>مهلت</th><th>وضعیت</th><th>پیشرفت</th>'+(TL.can?'<th></th>':'')+'</tr></thead><tbody>';
+  rows.forEach(function(r){
+    var st=TL_STATE[r.state]||["",""], dl=Number(r.days_left);
+    var left = r.status==="done" ? "" : (dl>=0 ? ' · '+fa(dl)+' روز' : ' · '+fa(-dl)+' روز تأخیر');
+    h+='<tr><td>'+(r.kind==="milestone"?'◆ ':(r.kind==="goal"?'⚑ ':''))+esc(r.title)+(r.note?'<div class="hint" style="margin:2px 0 0">'+esc(r.note)+'</div>':'')+'</td>'+
+       '<td>'+esc(r.area||"—")+'</td><td>'+esc(r.owner||"—")+'</td>'+
+       '<td style="white-space:nowrap">'+faD(esc(r.due_jalali))+left+'</td>'+
+       '<td><span class="tag '+st[1]+'">'+st[0]+'</span></td><td>'+pct(r.progress)+'</td>'+
+       (TL.can?'<td style="white-space:nowrap">'+
+         (r.status!=="done"?'<button class="tlic" title="انجام شد" data-tl="done" data-id="'+r.id+'">✓</button>':'')+
+         '<button class="tlic" title="ویرایش" data-tl="edit" data-id="'+r.id+'">✎</button>'+
+         '<button class="tlic" title="حذف" data-tl="del" data-id="'+r.id+'">✕</button></td>':'')+'</tr>';
+  });
+  return h+'</tbody></table></div></div>';
+}
+
+function tlForm(){
+  var areas={}; TL.rows.forEach(function(r){ if(r.area) areas[r.area]=1; });
+  return '<div class="card tlf" id="tlformcard"><div class="chead"><div><h3 id="tlft">ثبت مورد تازه</h3>'+
+    '<p class="hint">تاریخ‌ها را شمسی بنویسید، مثل ۱۴۰۵/۱۰/۲۵</p></div></div>'+
+    '<div class="g">'+
+    '<div><label>نوع</label><select id="tl_kind"><option value="task">کار</option><option value="milestone">نقطهٔ عطف</option><option value="goal">هدف نهایی</option></select></div>'+
+    '<div style="grid-column:span 2"><label>عنوان</label><input id="tl_title" placeholder="مثلاً نصب تابلو برق"></div>'+
+    '<div><label>ناحیه</label><input id="tl_area" list="tl_areas" placeholder="مثلاً برق"><datalist id="tl_areas">'+
+      Object.keys(areas).map(function(a){ return '<option value="'+esc(a)+'">'; }).join("")+'</datalist></div>'+
+    '<div><label>مسئول</label><input id="tl_owner"></div>'+
+    '<div id="tl_startw"><label>شروع</label><input id="tl_start" placeholder="۱۴۰۵/۱۰/۰۱" inputmode="numeric"></div>'+
+    '<div><label>مهلت</label><input id="tl_due" placeholder="۱۴۰۵/۱۰/۲۵" inputmode="numeric"></div>'+
+    '<div><label>وضعیت</label><select id="tl_status"><option value="todo">برنامه‌ریزی‌شده</option><option value="doing">در جریان</option>'+
+      '<option value="blocked">مسدود</option><option value="done">انجام شد</option></select></div>'+
+    '<div id="tl_progw"><label>پیشرفت (٪)</label><input id="tl_prog" type="number" min="0" max="100" value="0"></div>'+
+    '<div style="grid-column:1/-1"><label>یادداشت</label><input id="tl_note"></div></div>'+
+    '<div class="note" id="tlmsg"></div>'+
+    '<div style="display:flex;gap:10px;margin-top:16px"><button class="tlbtn" data-tl="save">ذخیره</button>'+
+    '<button class="tlbtn g2 hide" id="tlcancel" data-tl="cancel">انصراف از ویرایش</button></div></div>';
+}
+
+function tlKindUi(){
+  var k=$("tl_kind"); if(!k) return;
+  var one = k.value!=="task";
+  $("tl_startw").style.display = one ? "none" : "";
+  $("tl_progw").style.display  = one ? "none" : "";
+}
+function tlMsg(t,ok){ var m=$("tlmsg"); if(!m) return; m.textContent=t||"";
+  m.className="note "+(t?(ok?"ok":"err"):""); }
+function tlReset(){
+  TL.edit=null;
+  ["tl_title","tl_area","tl_owner","tl_start","tl_due","tl_note"].forEach(function(i){ $(i).value=""; });
+  $("tl_kind").value="task"; $("tl_status").value="todo"; $("tl_prog").value=0;
+  $("tlft").textContent="ثبت مورد تازه"; $("tlcancel").classList.add("hide"); tlKindUi(); tlMsg("");
+}
+function tlFill(r){
+  TL.edit=r.id;
+  $("tl_kind").value=r.kind; $("tl_title").value=r.title||""; $("tl_area").value=r.area||"";
+  $("tl_owner").value=r.owner||""; $("tl_start").value=faD(r.start_jalali||""); $("tl_due").value=faD(r.due_jalali||"");
+  $("tl_status").value=r.status; $("tl_prog").value=r.progress; $("tl_note").value=r.note||"";
+  $("tlft").textContent="ویرایش: "+r.title; $("tlcancel").classList.remove("hide"); tlKindUi(); tlMsg("");
+  $("tlformcard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+async function tlSave(){
+  var kind=$("tl_kind").value, title=$("tl_title").value.trim();
+  if(!title){ tlMsg("عنوان را بنویسید."); return; }
+  var due=tlParseJalali($("tl_due").value);
+  if(!due){ tlMsg("مهلت را به شکل شمسی بنویسید، مثل ۱۴۰۵/۱۰/۲۵."); return; }
+  var st=null;
+  if(kind==="task" && $("tl_start").value.trim()){
+    st=tlParseJalali($("tl_start").value);
+    if(!st){ tlMsg("تاریخ شروع معتبر نیست."); return; }
+    if(st.iso>due.iso){ tlMsg("شروع نمی‌تواند بعد از مهلت باشد."); return; }
+  }
+  var status=$("tl_status").value, prog=Math.max(0,Math.min(100,Math.round(Number($("tl_prog").value)||0)));
+  if(kind!=="task") prog = status==="done" ? 100 : 0;
+  var row={ kind:kind, title:title, area:$("tl_area").value.trim()||null, owner:$("tl_owner").value.trim()||null,
+            start_date:st?st.iso:null, start_jalali:st?st.j:null, due_date:due.iso, due_jalali:due.j,
+            status:status, progress:prog, note:$("tl_note").value.trim()||null };
+  var b=document.querySelector('[data-tl="save"]'); b.disabled=true;
+  var r = TL.edit ? await db.from("project_tasks").update(row).eq("id",TL.edit)
+                  : await db.from("project_tasks").insert(row);
+  b.disabled=false;
+  if(r.error){ tlMsg("ذخیره نشد — "+r.error.message); return; }
+  go("timeline");
+}
+
+function bindTimeline(){
+  var root=$("tlroot"); if(!root) return;
+  var k=$("tl_kind"); if(k){ k.addEventListener("change",tlKindUi); tlKindUi(); }
+  /* روی موبایل نمودار از اولین کار شروع می‌شود؛ خط «امروز» را بیاور وسط */
+  var sc=root.querySelector(".tlscroll"), td=root.querySelector(".tltoday");
+  if(sc && td){ var a=sc.getBoundingClientRect(), b=td.getBoundingClientRect();
+    sc.scrollBy({left:(b.left+b.width/2)-(a.left+a.width/2)}); }
+  root.addEventListener("click",async function(ev){
+    var el=ev.target.closest("[data-tl]"); if(!el) return;
+    var a=el.getAttribute("data-tl"), id=Number(el.getAttribute("data-id"));
+    var row=TL.rows.filter(function(r){ return r.id===id; })[0];
+    if(a==="filter"){ TL.filter=el.getAttribute("data-v"); 
+      var rest=TL.edit; var keep=root.querySelector("#tlformcard");
+      var tmp=document.createElement("div"); tmp.innerHTML=tlList();
+      var old=root.querySelectorAll(".card"); /* فقط کارت فهرست را عوض کن */
+      Array.prototype.forEach.call(old,function(c){ if(c.querySelector(".tlchips")) c.parentNode.replaceChild(tmp.firstChild,c); });
+      return; }
+    if(a==="save") return tlSave();
+    if(a==="cancel") return tlReset();
+    if(a==="edit" && row) return tlFill(row);
+    if(a==="done" && row){
+      var r=await db.from("project_tasks").update({status:"done",progress:100}).eq("id",id);
+      if(r.error){ alert("ثبت نشد — "+r.error.message); return; } return go("timeline"); }
+    if(a==="del" && row){
+      if(!confirm("«"+row.title+"» حذف شود؟")) return;
+      var d=await db.from("project_tasks").delete().eq("id",id);
+      if(d.error){ alert("حذف نشد — "+d.error.message); return; } return go("timeline"); }
+  });
 }
 
 /* ---------- sub pages (config driven) ---------- */
