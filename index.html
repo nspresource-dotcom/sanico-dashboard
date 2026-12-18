@@ -93,6 +93,13 @@ input:focus{outline:2px solid var(--mint);outline-offset:1px}
 .nav.parent{justify-content:space-between}
 .nav .caret{font-size:.7rem;color:var(--muted);transition:transform .18s}
 .nav.open .caret{transform:rotate(-90deg)}
+.navgrp{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 14px;margin:6px 0 2px;
+  font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.02em;border-radius:10px;text-align:right}
+.navgrp:hover{background:var(--grey-s)}
+.navgrp .caret{font-size:.7rem;transition:transform .18s}
+.navgrp.open .caret{transform:rotate(-90deg)}
+.grp{overflow:hidden;max-height:0;transition:max-height .25s ease}
+.grp.open{max-height:1400px}
 .kids{overflow:hidden;max-height:0;transition:max-height .22s ease}
 .kids.open{max-height:260px}
 .kids button{display:block;width:100%;text-align:right;padding:10px 14px 10px 40px;
@@ -563,11 +570,14 @@ td.neg{color:var(--rose)}
       <p id="promoSub">در حساب‌های جاری و سپرده</p>
     </div>
     <div class="bot">
+      <button class="navgrp" data-grp="apps" type="button"><span>داشبوردهای دیگر</span><span class="caret">‹</span></button>
+      <div class="grp" id="grp-apps">
       <a class="nav" href="./barite/"><span class="ic">◆</span>داشبورد تصمیم کارخانه</a>
       <a class="nav" href="./hr/"><span class="ic">◆</span>منابع انسانی</a>
       <a class="nav" href="./ims/"><span class="ic">◆</span>سیستم مدیریت یکپارچه</a>
       <a class="nav" href="./parties/"><span class="ic">◆</span>اشخاص و شرکت‌ها</a>
       <a class="nav" href="./admin/"><span class="ic">◆</span>کنسول مدیریت دسترسی</a>
+      </div>
       <button class="nav" id="chpw"><span class="ic">⚿</span>تغییر رمز عبور</button>
       <button class="nav" id="logout"><span class="ic">⇥</span>خروج</button>
     </div>
@@ -664,7 +674,7 @@ async function ensureDb(){
 }
 var $ = function(id){ return document.getElementById(id); };
 
-var BUILD = "۶۸";
+var BUILD = "۶۹";
 var S = { role:"viewer", pages:[], widgets:[], core:{}, cash:null, health:{}, pre:{},
           insights:[], periods:[], page:"home", ready:false, booting:false, bootSrc:"", nowJalali:"", me:null, meName:"", fresh:{}, internals:false };
 
@@ -919,7 +929,7 @@ async function boot(ses){
       if(INTERNAL[p.key] && !S.internals) return false;
       return (!p.parent_key || p.parent_key==="home") && p.key.indexOf("kb")!==0; })
                     .sort(function(a,b){ return a.sort_order-b.sort_order; });
-  $("navs").innerHTML = tops.map(function(pg){
+  $("navs").innerHTML = grpWrap("fin","بخش‌های داشبورد مالی", tops.map(function(pg){
     var kids = (pg.key==="home") ? [] :
                S.pages.filter(function(x){ return x.parent_key===pg.key; })
                       .sort(function(a,b){ return a.sort_order-b.sort_order; });
@@ -936,7 +946,7 @@ async function boot(ses){
                return '<button data-go="'+esc(k.key)+'">'+esc(k.title)+"</button>";
              }).join("")+
            '</div>';
-  }).join("");
+  }).join(""));
 
   Array.prototype.forEach.call($("navs").querySelectorAll("[data-toggle]"),function(b){
     b.addEventListener("click",function(){
@@ -946,6 +956,7 @@ async function boot(ses){
   });
 
   bindGo($("navs"));
+  grpInit();
   var hr=new Date().getHours();
   S.greet=(hr<12?"صبح بخیر":(hr<18?"ظهر بخیر":"عصر بخیر"))+"، "+String(nm).split(" ")[0]+"!";
   var sp = startPage(); stamp();
@@ -981,6 +992,29 @@ function stamp(){
     (perfLine()? '<span class="stamp" style="margin-right:8px" title="'+
       esc(window.__libFrom||"")+'">⏱ '+esc(perfLine())+'</span>' : '');
 }
+
+/* گروه‌های جمع‌شونده‌ی منو؛ وضعیت باز/بسته روی همین دستگاه به خاطر می‌ماند */
+function grpWrap(id,title,inner){
+  return '<button class="navgrp" data-grp="'+id+'" type="button"><span>'+esc(title)+'</span><span class="caret">‹</span></button>'+
+         '<div class="grp" id="grp-'+id+'">'+inner+'</div>';
+}
+function grpSet(id,open,save){
+  var g=$("grp-"+id); if(!g) return;
+  g.classList.toggle("open",open);
+  var b=document.querySelector('[data-grp="'+id+'"]'); if(b) b.classList.toggle("open",open);
+  if(save){ try{ localStorage.setItem("sayanik_grp_"+id, open?"1":"0"); }catch(e){} }
+}
+function grpInit(){
+  ["fin","apps"].forEach(function(id){
+    var v="1"; try{ v=localStorage.getItem("sayanik_grp_"+id)||"1"; }catch(e){}
+    grpSet(id, v!=="0", false);
+  });
+}
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest&&ev.target.closest("[data-grp]"); if(!b) return;
+  var id=b.getAttribute("data-grp"), g=$("grp-"+id);
+  grpSet(id, !(g&&g.classList.contains("open")), true);
+});
 
 function bindGo(root){
   Array.prototype.forEach.call(root.querySelectorAll("[data-go]"),function(el){
