@@ -260,6 +260,16 @@ tr.cleared td:not(.acts){opacity:.55;text-decoration:line-through}
 .dgn{grid-column:2;display:flex;gap:12px;flex-wrap:wrap;font-size:.68rem;color:var(--muted)}
 .dgn em{font-style:normal;font-weight:800;color:var(--ink)}
 .dgn .bad{color:var(--rose)}
+.dgs b[data-dg],.dgr[data-dg]{cursor:pointer}
+.dgs b[data-dg]:hover{outline:2px solid var(--deep)}
+.dgr[data-dg]:hover{background:rgba(0,0,0,.035)}
+.dgs b.on{outline:2px solid var(--ink);outline-offset:1px}
+.dgr.on{background:var(--mint-s);border-radius:10px}
+tr.dgx{display:none}
+.dgf{align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;
+  padding:9px 13px;background:var(--mint-s);color:var(--deep);border-radius:12px;font-size:.78rem;font-weight:800}
+.dgf button{border:0;background:var(--deep);color:#fff;border-radius:9px;padding:6px 12px;
+  font:inherit;font-size:.74rem;cursor:pointer}
 @media(max-width:640px){.dgr{grid-template-columns:62px 1fr}}
 .mbx.od{background:var(--rose-s)} .mbx.od .mvl{color:var(--rose)}
 .mbx.od:hover{background:var(--rose-s)}
@@ -694,7 +704,7 @@ async function ensureDb(){
 }
 var $ = function(id){ return document.getElementById(id); };
 
-var BUILD = "۷۰";
+var BUILD = "۷۱";
 var S = { role:"viewer", pages:[], widgets:[], core:{}, cash:null, health:{}, pre:{},
           insights:[], periods:[], page:"home", ready:false, booting:false, bootSrc:"", nowJalali:"", me:null, meName:"", fresh:{}, internals:false };
 
@@ -1935,8 +1945,9 @@ function monthbox(w,c,rows){
        (k.ph ? esc(k.note2||k.note)
              : fa(k.n)+' '+esc(iw)+' — جمع '+bn(k.v)+' '+unitLabel())+
        '</span></div>'+
-       cashLine(k)+dayGantt(k)+
-       monthRows(c.itemcols||c.columns||[], k.items, k.search, c.actions, c.idkey)+'</div>';
+       cashLine(k)+'<div class="dgf" style="display:none"></div>'+
+       monthRows(c.itemcols||c.columns||[], k.items, k.search, c.actions, c.idkey)+
+       dayGantt(k)+'</div>';
   });
   return h+'</div>';
 }
@@ -1949,10 +1960,10 @@ function dayGantt(k){
   d.forEach(function(x){ mx=Math.max(mx,Number(x.out||0));
     var sh=Number(x.short||0); if(sh>0){nsh++; worst=Math.max(worst,sh);} });
   if(!mx) return "";
-  var h='<div class="dg"><h5>ردیابی کسری روزانه</h5><div class="dgh">'+
+  var h='<div class="dg" style="margin-top:16px"><h5>ردیابی کسری روزانه</h5><div class="dgh">'+
     (nsh? fa(nsh)+' روز با کسری · بیشترین کسری یک روز '+bn(worst)+' '+unitLabel()
         : 'در هیچ روزی کسری نداریم')+
-    ' — کسری هر روز جدا حساب شده و به روزهای بعد اضافه نمی‌شود</div>';
+    ' — کسری هر روز جدا حساب شده و به روزهای بعد اضافه نمی‌شود. روی هر روز بزنید تا فقط تعهدات همان روز در جدول بالا بماند.</div>';
   if(!k.allDays){
     var dim=30, mc=String(k.mcode||""), mm=parseInt(mc.slice(5,7),10);
     if(mm>=1&&mm<=6) dim=31; else if(mm===12) dim=30;
@@ -1960,7 +1971,8 @@ function dayGantt(k){
     h+='<div class="dgs">';
     for(var i=1;i<=dim;i++){
       var x=by[i], cl=x?(Number(x.short||0)>0?" sh":" ok"):"";
-      h+='<b class="'+cl.trim()+'">'+fa(i)+'</b>';
+      h+=x?'<b class="'+cl.trim()+'" data-dg="'+esc(String(x.d))+'" title="نمایش تعهدات این روز">'+fa(i)+'</b>'
+           :'<b>'+fa(i)+'</b>';
     }
     h+='</div>';
   }
@@ -1968,7 +1980,7 @@ function dayGantt(k){
     var out=Number(x.out||0), inn=Number(x.in||0), op=Number(x.open||0), sh=Number(x.short||0);
     var cov=Math.max(0,out-sh), w=out/mx*100;
     var lab=k.allDays? faD(String(x.d)) : ('روز '+fa(parseInt(String(x.d).slice(8,10),10)));
-    h+='<div class="dgr"><div class="dgd">'+lab+'</div>'+
+    h+='<div class="dgr" data-dg="'+esc(String(x.d))+'" title="نمایش تعهدات این روز"><div class="dgd">'+lab+'</div>'+
        '<div class="dgt"><i class="c" style="width:'+(w*(out?cov/out:0)).toFixed(2)+'%"></i>'+
        '<i class="s" style="width:'+(w*(out?sh/out:0)).toFixed(2)+'%"></i></div>'+
        '<div class="dgn"><span>تعهد <em>'+bn(out)+'</em></span>'+
@@ -1978,6 +1990,35 @@ function dayGantt(k){
   });
   return h+'</div>';
 }
+
+/* فیلتر روز: کلیک روی روز → فقط ردیف‌های همان روز؛ دوباره کلیک یا «نمایش همه» → برگشت */
+function dgReset(det){
+  det.querySelectorAll("tbody tr.dgx").forEach(function(r){ r.classList.remove("dgx"); });
+  det.querySelectorAll("[data-dg].on").forEach(function(e){ e.classList.remove("on"); });
+  var f=det.querySelector(".dgf"); if(f){ f.style.display="none"; f.innerHTML=""; }
+  det.removeAttribute("data-dgon");
+}
+document.addEventListener("click", function(e){
+  var rs=e.target.closest&&e.target.closest("[data-dgreset]");
+  if(rs){ var d0=rs.closest(".mdet"); if(d0) dgReset(d0); return; }
+  var t=e.target.closest&&e.target.closest("[data-dg]"); if(!t) return;
+  var det=t.closest(".mdet"); if(!det) return;
+  var d=t.getAttribute("data-dg");
+  if(det.getAttribute("data-dgon")===d){ dgReset(det); return; }
+  dgReset(det);
+  det.setAttribute("data-dgon",d);
+  var n=0;
+  det.querySelectorAll("tbody tr[data-d]").forEach(function(r){
+    if(r.getAttribute("data-d")===d) n++; else r.classList.add("dgx"); });
+  det.querySelectorAll('[data-dg="'+d+'"]').forEach(function(x){ x.classList.add("on"); });
+  var f=det.querySelector(".dgf");
+  if(f){
+    f.innerHTML='<span>فقط تعهدات '+faD(d)+' · '+fa(n)+' مورد</span>'+
+      '<button type="button" data-dgreset="1">↺ نمایش همه</button>';
+    f.style.display="flex";
+    if(f.scrollIntoView) f.scrollIntoView({block:"nearest",behavior:"smooth"});
+  }
+});
 
 /* حساب نقدی ماه، تا معلوم باشد عدد قرمز از کجا درآمده */
 function cashLine(k){
@@ -2003,7 +2044,7 @@ function monthRows(cols,items,search,actions,idkey){
   items.forEach(function(r){
     var k=((r.description||"")+" "+(r.category||"")+" "+
            (r.counterparty||"")+" "+(r.party||"")+" "+(r.title||"")).toLowerCase();
-    h+='<tr data-k="'+esc(k)+'"'+(r.mofasa_done?' class="cleared"':"")+'>';
+    h+='<tr data-k="'+esc(k)+'" data-d="'+esc(String(r.due_jalali||"").slice(0,10))+'"'+(r.mofasa_done?' class="cleared"':"")+'>';
     cols.forEach(function(x){
       var v=r[x.k];
       if(x.n) h+='<td class="num'+(Number(v)<0?" neg":"")+'">'+bn(v)+'</td>';
